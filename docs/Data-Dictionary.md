@@ -1,23 +1,23 @@
-# Data Dictionary (Core Tables)
+# فرهنگ داده (جداول اصلی)
 
-| Table | Key columns | Purpose |
+| جدول | ستون‌های کلیدی | کاربرد |
 |---|---|---|
-| core.Users | UserID (PK), Username, Email | User account profile and password hash |
-| core.Roles | RoleID (PK), RoleName | Database/application role catalog |
-| core.UserRoles | (UserID, RoleID) (PK/FK) | User-to-role assignments |
-| catalog.Publishers | PublisherID (PK) | Game publishers |
-| catalog.Developers | DeveloperID (PK) | Game development studios |
-| catalog.Genres | GenreID (PK) | Genre lookup |
-| catalog.Platforms | PlatformID (PK) | Supported gaming platforms |
-| catalog.Games | GameID (PK), PublisherID (FK), DeveloperID (FK) | Game catalog records |
-| catalog.GameGenres | (GameID, GenreID) (PK/FK) | Game-to-genre mapping |
-| catalog.GamePlatforms | (GameID, PlatformID) (PK/FK) | Game-to-platform mapping and requirements |
-| library.UserGames | UserGameID (PK), UserID (FK), GameID (FK) | User digital ownership and playtime |
-| library.Wishlists | (UserID, GameID) (PK/FK) | User wishlists |
-| library.Reviews | ReviewID (PK), UserID (FK), GameID (FK) | User ratings and reviews |
-| commerce.Transactions | TransactionID (PK), UserID (FK) | Purchase transaction header |
-| commerce.TransactionItems | TransactionItemID (PK), TransactionID (FK), GameID (FK) | Purchased game lines |
-| audit.ActivityLogs | LogID (PK), UserID (FK) | Auditable application events |
+| `core.Users` | `UserID` (کلید اصلی)، `Username`، `Email` | اطلاعات حساب کاربر و هش گذرواژه |
+| `core.Roles` | `RoleID` (کلید اصلی)، `RoleName` | فهرست نقش‌های سامانه و پایگاه داده |
+| `core.UserRoles` | `(UserID, RoleID)` (کلید اصلی/خارجی) | ارتباط کاربران با نقش‌ها |
+| `catalog.Publishers` | `PublisherID` (کلید اصلی) | اطلاعات ناشران بازی |
+| `catalog.Developers` | `DeveloperID` (کلید اصلی) | اطلاعات استودیوهای سازنده بازی |
+| `catalog.Genres` | `GenreID` (کلید اصلی) | فهرست ژانرهای بازی |
+| `catalog.Platforms` | `PlatformID` (کلید اصلی) | پلتفرم‌های قابل پشتیبانی |
+| `catalog.Games` | `GameID` (کلید اصلی)، `PublisherID` و `DeveloperID` (کلید خارجی) | اطلاعات کاتالوگ بازی‌ها |
+| `catalog.GameGenres` | `(GameID, GenreID)` (کلید اصلی/خارجی) | ارتباط بازی‌ها با ژانرها |
+| `catalog.GamePlatforms` | `(GameID, PlatformID)` (کلید اصلی/خارجی) | ارتباط بازی‌ها با پلتفرم‌ها و نیازمندی‌های سخت‌افزاری |
+| `library.UserGames` | `UserGameID` (کلید اصلی)، `UserID` و `GameID` (کلید خارجی) | مالکیت دیجیتال بازی و زمان بازی کاربر |
+| `library.Wishlists` | `(UserID, GameID)` (کلید اصلی/خارجی) | فهرست علاقه‌مندی‌های کاربران |
+| `library.Reviews` | `ReviewID` (کلید اصلی)، `UserID` و `GameID` (کلید خارجی) | امتیازدهی و ثبت دیدگاه کاربران |
+| `commerce.Transactions` | `TransactionID` (کلید اصلی)، `UserID` (کلید خارجی) | اطلاعات اصلی تراکنش خرید |
+| `commerce.TransactionItems` | `TransactionItemID` (کلید اصلی)، `TransactionID` و `GameID` (کلید خارجی) | اقلام بازی خریداری‌شده |
+| `audit.ActivityLogs` | `LogID` (کلید اصلی)، `UserID` (کلید خارجی) | ثبت رویدادها و فعالیت‌های قابل ممیزی |
 
-## Sensitive data
-PasswordHash must contain only an application-generated password hash. Never store plaintext passwords. No payment card numbers or security codes are stored.
+## اطلاعات حساس
+ستون `PasswordHash` باید فقط شامل هش گذرواژه تولیدشده در لایه برنامه باشد. هرگز گذرواژه خام را ذخیره نکنید. شماره کارت بانکی و کد امنیتی کارت در این پایگاه داده ذخیره نمی‌شود.
