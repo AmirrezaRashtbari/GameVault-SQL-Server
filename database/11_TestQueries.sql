@@ -1,25 +1,25 @@
 /*
- Verification and demonstration queries.
+ کوئری‌های بررسی صحت ساختار و نمایش قابلیت‌های سامانه.
 */
 USE GameVaultDB;
 GO
 
--- 1. Browse the published game catalog.
+-- 1. مشاهده کاتالوگ بازی‌های منتشرشده.
 SELECT * FROM catalog.vw_GameCatalog ORDER BY Title;
 
--- 2. User digital library.
+-- 2. مشاهده کتابخانه دیجیتال کاربر.
 SELECT * FROM library.vw_UserLibrary WHERE Username=N'demo_gamer';
 
--- 3. Ratings summary.
+-- 3. خلاصه امتیازهای بازی‌ها.
 SELECT * FROM library.vw_GameRatings ORDER BY AverageRating DESC;
 
--- 4. Search by title / optional genre / optional platform.
+-- 4. جست‌وجوی بازی بر اساس عنوان و به‌صورت اختیاری ژانر یا پلتفرم.
 EXEC catalog.usp_SearchGames @SearchTerm=N'Elden';
 
--- 5. Library count function.
+-- 5. استفاده از تابع شمارش بازی‌های کتابخانه.
 SELECT core_user=Username, LibraryCount=library.fn_GetUserLibraryCount(UserID)
 FROM core.Users WHERE Username=N'demo_gamer';
 
--- 6. Activity audit trail.
+-- 6. مشاهده سوابق ثبت‌شده در گزارش فعالیت‌ها.
 SELECT TOP (50) * FROM audit.ActivityLogs ORDER BY LoggedAt DESC;
 GO
