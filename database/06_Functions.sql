@@ -1,5 +1,5 @@
 /*
- توابع اسکالر قابل استفاده مجدد.
+ Reusable scalar-valued functions.
 */
 USE GameVaultDB;
 GO
