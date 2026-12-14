@@ -1,5 +1,5 @@
 /*
- ایجاد نماهای گزارش‌گیری و بهینه‌شده برای خواندن اطلاعات.
+ Create reporting views optimized for read operations.
 */
 USE GameVaultDB;
 GO
