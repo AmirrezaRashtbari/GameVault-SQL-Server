@@ -1,41 +1,41 @@
-# GameVault — Digital Game Library Management System
+# گیم‌ولت — سامانه مدیریت کتابخانه دیجیتال بازی‌ها
 
-## Overview
-GameVault is an advanced academic database project built with Microsoft SQL Server and T-SQL. It models a digital video-game catalog and the user-facing services around it: personal libraries, wishlists, reviews, purchases, and administrative reporting.
+## معرفی پروژه
+گیم‌ولت یک پروژه پیشرفته دانشگاهی در حوزه پایگاه داده است که با Microsoft SQL Server و زبان T-SQL طراحی شده است. این سامانه یک فروشگاه و کاتالوگ دیجیتال بازی‌ها را به همراه خدمات مرتبط با کاربران شبیه‌سازی می‌کند؛ از جمله کتابخانه شخصی بازی‌ها، فهرست علاقه‌مندی‌ها، ثبت امتیاز و دیدگاه، خرید و گزارش‌گیری مدیریتی.
 
-## Objectives
-- Design a relational database normalized to Third Normal Form (3NF).
-- Model catalog entities and many-to-many relationships.
-- Enforce data integrity through keys, constraints, and transactions.
-- Encapsulate business operations in stored procedures.
-- Provide reusable reporting views and scalar functions.
-- Record important activity in an audit log.
-- Apply least-privilege database roles.
+## اهداف پروژه
+- طراحی پایگاه داده رابطه‌ای با رعایت نرمال‌سازی تا سطح سوم (3NF).
+- مدل‌سازی موجودیت‌های کاتالوگ و روابط چندبه‌چند.
+- تضمین یکپارچگی داده‌ها با کلیدها، محدودیت‌ها و تراکنش‌ها.
+- پیاده‌سازی عملیات اصلی سامانه در قالب رویه‌های ذخیره‌شده.
+- ایجاد نماهای گزارش‌گیری و توابع قابل استفاده مجدد.
+- ثبت فعالیت‌های مهم در جدول گزارش رویدادها.
+- پیاده‌سازی نقش‌های پایگاه داده با حداقل سطح دسترسی لازم.
 
-## Main modules
-1. Identity and access: users, roles, user-role assignments.
-2. Catalog: games, publishers, developers, genres, platforms.
-3. Digital library: ownership entitlements, wishlists, reviews.
-4. Commerce: transaction headers and transaction line items.
-5. Audit and reporting: activity logs, catalog/library/rating/purchase views.
+## بخش‌های اصلی سامانه
+۱. **مدیریت هویت و دسترسی:** کاربران، نقش‌ها و ارتباط کاربران با نقش‌ها.
+۲. **کاتالوگ بازی‌ها:** بازی‌ها، ناشران، توسعه‌دهندگان، ژانرها و پلتفرم‌ها.
+۳. **کتابخانه دیجیتال:** مالکیت بازی‌ها، فهرست علاقه‌مندی‌ها و دیدگاه‌ها.
+۴. **بخش خرید و فروش:** اطلاعات اصلی تراکنش‌ها و اقلام هر تراکنش.
+۵. **گزارش‌گیری و ممیزی:** سوابق فعالیت و نماهای گزارش کاتالوگ، کتابخانه، امتیازها و خریدها.
 
-## Scope and assumptions
-- GameVault is a database-focused academic system, not a payment processor or game-download service.
-- A successful purchase procedure records a completed transaction and creates a digital library entitlement. A production payment gateway would require a separate trusted integration and verified payment callback.
-- PasswordHash is supplied by an application layer using Argon2id, bcrypt, or PBKDF2. SQL scripts do not implement password storage or authentication.
-- Payment card information is intentionally excluded.
-- Currency amounts are stored as decimal values with a currency code.
+## محدوده و فرضیات
+- گیم‌ولت یک سامانه دانشگاهی با تمرکز بر پایگاه داده است و درگاه پرداخت یا سرویس دانلود واقعی بازی نیست.
+- رویه خرید پس از اجرای موفق، تراکنش را ثبت کرده و مالکیت دیجیتال بازی را به کتابخانه کاربر اضافه می‌کند. برای استفاده عملیاتی، اتصال امن به درگاه پرداخت و تأییدیه معتبر پرداخت باید جداگانه پیاده‌سازی شود.
+- مقدار PasswordHash باید در لایه برنامه با الگوریتم‌هایی مانند Argon2id، bcrypt یا PBKDF2 تولید شود. اسکریپت‌های SQL وظیفه احراز هویت یا تولید هش گذرواژه را بر عهده ندارند.
+- اطلاعات کارت بانکی عمداً در پایگاه داده ذخیره نمی‌شود.
+- مبالغ با نوع داده اعشاری و همراه با کد ارز ذخیره می‌شوند.
 
-## Technology
-- Microsoft SQL Server 2019 or later
-- T-SQL
-- SQL Server Management Studio (SSMS)
+## فناوری‌های مورد استفاده
+- Microsoft SQL Server 2019 یا نسخه‌های جدیدتر
+- زبان T-SQL
+- نرم‌افزار SQL Server Management Studio (SSMS)
 
-## Quick start
-Run the scripts in database/ in numerical order, from 01_CreateDatabase.sql through 11_TestQueries.sql. Run each script in SSMS. The first script creates the database; later scripts target GameVaultDB.
+## روش اجرای سریع
+فایل‌های پوشه `database/` را در SSMS و به ترتیب شماره از `01_CreateDatabase.sql` تا `11_TestQueries.sql` اجرا کنید. اسکریپت اول پایگاه داده را ایجاد می‌کند و بقیه اسکریپت‌ها روی پایگاه داده GameVaultDB اجرا می‌شوند.
 
-## Important demo-data warning
-The demo user's password hash is a placeholder, not a valid authentication credential. Replace it with a real application-generated hash before using any authentication layer.
+## هشدار درباره داده‌های نمونه
+هش گذرواژه کاربر نمونه فقط یک مقدار جایگزین آزمایشی است و اعتبار ورود ندارد. پیش از اتصال هرگونه بخش احراز هویت، باید آن را با هش واقعی تولیدشده در لایه برنامه جایگزین کنید.
 
-## Academic extensions
-Possible next iterations include downloadable content (DLC), achievements, game editions, regional pricing, moderation workflows, soft deletion, row-level security, temporal tables, and automated backup/restore exercises.
+## پیشنهادهایی برای توسعه آینده
+افزودن محتوای قابل دانلود (DLC)، دستاوردها، نسخه‌های مختلف بازی، قیمت‌گذاری منطقه‌ای، فرایند مدیریت و بررسی دیدگاه‌ها، حذف منطقی داده‌ها، امنیت در سطح سطرها (Row-Level Security)، جداول زمانی و تمرین‌های پشتیبان‌گیری و بازیابی خودکار از توسعه‌های پیشنهادی هستند.
