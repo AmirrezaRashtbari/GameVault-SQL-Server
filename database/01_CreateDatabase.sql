@@ -1,7 +1,7 @@
 /*
- گیم‌ولت - ایجاد پایگاه داده
- نسخه موردنیاز: Microsoft SQL Server 2019 یا جدیدتر
- این اسکریپت را ابتدا در محیط SSMS اجرا کنید.
+ GameVault - Database creation
+ Required version: Microsoft SQL Server 2019 or later
+ Run this script first in SQL Server Management Studio (SSMS).
 */
 IF DB_ID(N'GameVaultDB') IS NULL
 BEGIN
