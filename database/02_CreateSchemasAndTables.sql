@@ -1,6 +1,6 @@
 /*
- گیم‌ولت - ایجاد شِماها و جداول اصلی
- پس از اجرای 01_CreateDatabase.sql و انتخاب پایگاه داده GameVaultDB اجرا شود.
+ GameVault - Create schemas and core tables
+ Run after 01_CreateDatabase.sql, with GameVaultDB selected.
 */
 USE GameVaultDB;
 GO
