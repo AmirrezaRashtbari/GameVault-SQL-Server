@@ -1,5 +1,5 @@
 /*
- Audit and timestamp triggers.
+ تریگرهای ثبت رویداد و به‌روزرسانی زمان آخرین تغییر.
 */
 USE GameVaultDB;
 GO
