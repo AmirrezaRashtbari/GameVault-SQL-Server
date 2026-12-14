@@ -1,31 +1,37 @@
-# GameVault — Digital Game Library Management System
+# گیم‌ولت — سامانه مدیریت کتابخانه دیجیتال بازی‌ها
 
-Advanced academic database project built with Microsoft SQL Server 2019+ and T-SQL.
+پروژه پیشرفته دانشگاهی پایگاه داده با استفاده از Microsoft SQL Server 2019+ و زبان T-SQL.
 
-## Project package
-The complete source package is provided in `GameVault-SQL-Server.zip.base64`. Decode that file to obtain the ZIP archive, then extract it to access the ordered SQL scripts and documentation.
+## بسته پروژه
+تمام کدهای پروژه در مخزن GitHub قرار دارند. پوشه `database/` شامل اسکریپت‌های SQL و پوشه `docs/` شامل مستندات فارسی پروژه است.
 
-### Decode the package
-- Windows PowerShell: `[IO.File]::WriteAllBytes('GameVault-SQL-Server.zip',[Convert]::FromBase64String((Get-Content .\GameVault-SQL-Server.zip.base64 -Raw)))`
-- macOS/Linux: `base64 -d GameVault-SQL-Server.zip.base64 > GameVault-SQL-Server.zip`
+## فناوری‌های استفاده‌شده
+- Microsoft SQL Server 2019 یا نسخه‌های جدیدتر
+- زبان T-SQL
+- محیط SQL Server Management Studio (SSMS)
 
-## Stack
-- Microsoft SQL Server 2019+
-- T-SQL
-- SQL Server Management Studio (SSMS)
+## امکانات پروژه
+- طراحی پایگاه داده رابطه‌ای نرمال‌شده و تعریف محدودیت‌های یکپارچگی
+- مدیریت کاربران و نقش‌ها
+- مدیریت بازی‌ها، ژانرها، پلتفرم‌ها، ناشران و توسعه‌دهندگان
+- مدیریت کتابخانه دیجیتال کاربران و فهرست علاقه‌مندی‌ها
+- ثبت امتیاز و دیدگاه کاربران
+- ثبت تراکنش‌های خرید بازی
+- استفاده از View، Function، Stored Procedure و Trigger
+- تعریف ایندکس‌ها، نقش‌های امنیتی و گزارش رویدادها
+- داده‌های نمونه و کوئری‌های آزمایشی
 
-## Features
-- Normalized relational schema and constraints
-- Users, roles, catalog, genres, platforms and publishers
-- Digital ownership, wishlists and reviews
-- Purchase transaction records
-- Views, functions, stored procedures and triggers
-- Indexes, security roles, audit logging and seed/test data
+## راه‌اندازی و اجرای پروژه
+۱. ابتدا SQL Server و محیط SSMS را اجرا کنید.
+۲. فایل‌های پوشه `database/` را به ترتیب شماره از `01_CreateDatabase.sql` تا `11_TestQueries.sql` باز و اجرا کنید.
+۳. اسکریپت اول پایگاه داده را ایجاد می‌کند و اسکریپت‌های بعدی ساختارها، محدودیت‌ها، امکانات و داده‌های نمونه را اضافه می‌کنند.
+۴. برای آشنایی با ساختار و روابط جداول، مستندات پوشه `docs/` را مطالعه کنید.
 
-## Installation
-Run scripts in `database/` in numerical order (01–11) in SSMS. Read `docs/` for the project overview, ERD, design and data dictionary.
+## نکات امنیتی و مهم
+- مقدار هش رمز عبور کاربر نمونه صرفاً یک مقدار آزمایشی است و برای ورود واقعی معتبر نیست.
+- هش واقعی گذرواژه باید در لایه برنامه و با الگوریتم‌هایی مانند Argon2id، bcrypt یا PBKDF2 تولید شود.
+- این پروژه اطلاعات کارت بانکی را ذخیره نمی‌کند.
+- رویه خرید صرفاً تراکنش خرید و مالکیت بازی را در پایگاه داده ثبت می‌کند و درگاه پرداخت واقعی نیست.
 
-## Important notes
-The demo password hash is a placeholder and is not an authentication credential. Generate real password hashes in the application layer (Argon2id, bcrypt or PBKDF2). The purchase procedure records database transactions; it is not a payment gateway.
-
-**Validation status:** SQL scripts are supplied but have not been executed against a live SQL Server instance in this delivery.
+## وضعیت اعتبارسنجی
+اسکریپت‌ها و مستندات در مخزن قرار گرفته‌اند؛ اما اجرای نهایی آن‌ها روی یک نمونه فعال SQL Server در این مرحله انجام نشده است.
