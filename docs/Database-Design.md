@@ -1,40 +1,40 @@
-# طراحی پایگاه داده
+# Database Design
 
-## شِماهای پایگاه داده
-| شِما | مسئولیت |
+## Database Schemas
+| Schema | Responsibility |
 |---|---|
-| core | اطلاعات کاربران، نقش‌ها و ارتباط کاربران با نقش‌ها |
-| catalog | بازی‌ها و اطلاعات توصیفی کاتالوگ |
-| library | مالکیت بازی‌ها، فهرست علاقه‌مندی‌ها و دیدگاه‌ها |
-| commerce | اطلاعات تراکنش‌ها و اقلام خریداری‌شده |
-| audit | تاریخچه فعالیت‌ها و رویدادها |
+| `core` | User accounts, roles, and user-role assignments |
+| `catalog` | Games and descriptive catalog information |
+| `library` | Game ownership, wishlists, and reviews |
+| `commerce` | Transaction headers and purchased items |
+| `audit` | Activity history and audit events |
 
-## خلاصه روابط
-- هر ناشر می‌تواند چندین بازی منتشر کند؛ هر بازی حداکثر یک ناشر دارد.
-- هر توسعه‌دهنده می‌تواند چندین بازی تولید کند؛ هر بازی حداکثر یک توسعه‌دهنده دارد.
-- رابطه بازی‌ها و ژانرها از نوع چندبه‌چند است و با جدول واسط `catalog.GameGenres` پیاده‌سازی شده است.
-- رابطه بازی‌ها و پلتفرم‌ها از نوع چندبه‌چند است و با جدول واسط `catalog.GamePlatforms` پیاده‌سازی شده است.
-- رابطه کاربران و نقش‌ها از نوع چندبه‌چند است و در جدول `core.UserRoles` نگهداری می‌شود.
-- رابطه کاربران و بازی‌های تحت مالکیت آن‌ها از نوع چندبه‌چند است و در جدول `library.UserGames` ثبت می‌شود.
-- رابطه کاربران و بازی‌های موجود در فهرست علاقه‌مندی‌ها از نوع چندبه‌چند است و در جدول `library.Wishlists` نگهداری می‌شود.
-- هر کاربر برای هر بازی فقط یک دیدگاه ثبت می‌کند؛ محدودیت یکتایی `UQ_Reviews_User_Game` این قانون را تضمین می‌کند.
-- هر تراکنش شامل یک یا چند قلم خرید است و هر قلم به یک بازی از کاتالوگ اشاره می‌کند.
+## Relationship Summary
+- A publisher can publish multiple games; each game has at most one publisher.
+- A developer can create multiple games; each game has at most one developer.
+- Games and genres have a many-to-many relationship implemented by `catalog.GameGenres`.
+- Games and platforms have a many-to-many relationship implemented by `catalog.GamePlatforms`.
+- Users and roles have a many-to-many relationship stored in `core.UserRoles`.
+- Users and games they own have a many-to-many relationship recorded in `library.UserGames`.
+- Users and games on their wishlists have a many-to-many relationship stored in `library.Wishlists`.
+- Each user can submit only one review per game; `UQ_Reviews_User_Game` enforces this rule.
+- Each transaction contains one or more line items, and each line item references a game in the catalog.
 
-## نکات نرمال‌سازی
-- نام ناشر، توسعه‌دهنده، ژانر و پلتفرم فقط یک‌بار در جدول مستقل ذخیره می‌شود.
-- ژانرهای متعدد هر بازی و پلتفرم‌های پشتیبانی‌شده با جداول واسط نمایش داده می‌شوند.
-- اطلاعات اصلی تراکنش از ردیف‌های اقلام خرید جدا شده است.
-- ارتباط کاربران و نقش‌ها در جدول مستقلی از جداول کاربران و نقش‌ها نگهداری می‌شود.
-- بازی‌های متعلق به هر کاربر به‌صورت رکورد مالکیت ذخیره می‌شوند و اطلاعات تکراری بازی در کتابخانه کاربران درج نمی‌شود.
-- از ذخیره مقادیر قابل محاسبه و مشتق‌شده خودداری شده است؛ تنها مبلغ کل تراکنش به‌صورت ستون محاسباتی ذخیره‌شده تعریف شده است.
+## Normalization Notes
+- Publisher, developer, genre, and platform names are stored once in their respective tables.
+- Multiple genres and supported platforms are represented through junction tables.
+- Transaction header data is separated from transaction line items.
+- User-role assignments are stored separately from user and role records.
+- A user's game ownership is stored as an entitlement record; duplicate game details are not copied into each user's library.
+- Derived values are generally not stored. The transaction total is the only stored computed column.
 
-## یکپارچگی داده‌ها و قوانین کسب‌وکار
-- محدودیت‌های یکتایی از ثبت نام کاربری، ایمیل، نام کاتالوگ، مالکیت تکراری، مورد علاقه‌مندی تکراری و دیدگاه تکراری برای یک بازی جلوگیری می‌کنند.
-- محدودیت‌های CHECK قیمت، تخفیف، امتیاز، وضعیت مجوز و وضعیت تراکنش را اعتبارسنجی می‌کنند.
-- کلیدهای خارجی یکپارچگی ارجاعی بین جداول را برقرار می‌کنند.
-- عملیات خرید در یک تراکنش صریح اجرا می‌شود و در صورت بروز خطا بازگشت (Rollback) انجام می‌شود.
-- ثبت دیدگاه فقط برای کاربری مجاز است که مالکیت فعال آن بازی را داشته باشد.
-- تریگر کتابخانه، رویدادهای درج، ویرایش و حذف را در شِمای ممیزی ثبت می‌کند.
+## Data Integrity and Business Rules
+- Unique constraints prevent duplicate usernames, email addresses, catalog names, ownership records, wishlist entries, and reviews for the same user/game pair.
+- CHECK constraints validate prices, discounts, ratings, license states, and transaction statuses.
+- Foreign keys maintain referential integrity between related tables.
+- The purchase operation runs inside an explicit transaction and rolls back if an error occurs.
+- A review can be submitted only by a user with active ownership of the relevant game.
+- The library trigger records insert, update, and delete events in the audit schema.
 
-## راهبرد ایندکس‌گذاری
-ایندکس‌های غیرخوشه‌ای برای جست‌وجوی عنوان بازی، مرتب‌سازی بر اساس تاریخ انتشار، مشاهده کتابخانه هر کاربر، گزارش امتیاز بازی‌ها، تاریخچه خرید و بررسی سوابق ممیزی در نظر گرفته شده‌اند. انتخاب نهایی ایندکس‌ها باید با بررسی Execution Plan و داده‌های آزمایشی در حجم واقعی ارزیابی شود.
+## Indexing Strategy
+Nonclustered indexes support game-title searches, release-date sorting, per-user library lookups, game-rating reports, purchase history, and audit-history queries. The final index selection should be evaluated with execution plans and representative data volumes in the target environment.
