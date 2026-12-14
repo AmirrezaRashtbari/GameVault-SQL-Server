@@ -14,13 +14,13 @@ BEGIN
     SET XACT_ABORT ON;
 
     IF NOT EXISTS (SELECT 1 FROM core.Users WHERE UserID=@UserID AND IsActive=1)
-        THROW 51001, 'User does not exist or is inactive.', 1;
+        THROW 51001, N'کاربر وجود ندارد یا حساب او غیرفعال است.', 1;
     IF NOT EXISTS (SELECT 1 FROM catalog.Games WHERE GameID=@GameID AND IsPublished=1)
-        THROW 51002, 'Game does not exist or is not published.', 1;
+        THROW 51002, N'بازی موردنظر وجود ندارد یا منتشر نشده است.', 1;
     IF EXISTS (SELECT 1 FROM library.UserGames WHERE UserID=@UserID AND GameID=@GameID)
-        THROW 51003, 'Game is already in this user library.', 1;
+        THROW 51003, N'این بازی از قبل در کتابخانه کاربر وجود دارد.', 1;
     IF @AcquisitionType NOT IN (N'Purchase',N'Free',N'Gift',N'Key')
-        THROW 51004, 'Invalid acquisition type.', 1;
+        THROW 51004, N'نوع دریافت بازی معتبر نیست.', 1;
 
     INSERT INTO library.UserGames(UserID,GameID,AcquisitionType)
     VALUES(@UserID,@GameID,@AcquisitionType);
@@ -37,11 +37,11 @@ AS
 BEGIN
     SET NOCOUNT ON;
     IF NOT EXISTS (SELECT 1 FROM core.Users WHERE UserID=@UserID AND IsActive=1)
-        THROW 51011, 'User does not exist or is inactive.', 1;
+        THROW 51011, N'کاربر وجود ندارد یا حساب او غیرفعال است.', 1;
     IF NOT EXISTS (SELECT 1 FROM catalog.Games WHERE GameID=@GameID AND IsPublished=1)
-        THROW 51012, 'Game does not exist or is not published.', 1;
+        THROW 51012, N'بازی موردنظر وجود ندارد یا منتشر نشده است.', 1;
     IF EXISTS (SELECT 1 FROM library.Wishlists WHERE UserID=@UserID AND GameID=@GameID)
-        THROW 51013, 'Game is already in wishlist.', 1;
+        THROW 51013, N'این بازی از قبل در فهرست علاقه‌مندی‌ها وجود دارد.', 1;
 
     INSERT INTO library.Wishlists(UserID,GameID) VALUES(@UserID,@GameID);
 END;
@@ -57,9 +57,9 @@ AS
 BEGIN
     SET NOCOUNT ON;
     IF NOT EXISTS (SELECT 1 FROM library.UserGames WHERE UserID=@UserID AND GameID=@GameID AND LicenseStatus=N'Active')
-        THROW 51021, 'Only users who own the game can review it.', 1;
+        THROW 51021, N'فقط کاربرانی که مالک این بازی هستند می‌توانند برای آن دیدگاه ثبت کنند.', 1;
     IF @Rating NOT BETWEEN 1 AND 10
-        THROW 51022, 'Rating must be between 1 and 10.', 1;
+        THROW 51022, N'امتیاز باید بین ۱ تا ۱۰ باشد.', 1;
     IF EXISTS (SELECT 1 FROM library.Reviews WHERE UserID=@UserID AND GameID=@GameID)
         UPDATE library.Reviews
         SET Rating=@Rating, ReviewTitle=@ReviewTitle, ReviewText=@ReviewText,
@@ -85,15 +85,15 @@ BEGIN
         BEGIN TRANSACTION;
 
         IF NOT EXISTS (SELECT 1 FROM core.Users WITH (UPDLOCK,HOLDLOCK) WHERE UserID=@UserID AND IsActive=1)
-            THROW 51031, 'User does not exist or is inactive.', 1;
+            THROW 51031, N'کاربر وجود ندارد یا حساب او غیرفعال است.', 1;
 
         SELECT @Price=ListPrice
         FROM catalog.Games WITH (UPDLOCK,HOLDLOCK)
         WHERE GameID=@GameID AND IsPublished=1;
 
-        IF @Price IS NULL THROW 51032, 'Game is unavailable for purchase.', 1;
+        IF @Price IS NULL THROW 51032, N'این بازی برای خرید در دسترس نیست.', 1;
         IF EXISTS (SELECT 1 FROM library.UserGames WHERE UserID=@UserID AND GameID=@GameID)
-            THROW 51033, 'User already owns this game.', 1;
+            THROW 51033, N'این کاربر از قبل مالک این بازی است.', 1;
 
         INSERT INTO commerce.Transactions(UserID,CurrencyCode,Subtotal,DiscountAmount,PaymentStatus)
         VALUES(@UserID,@CurrencyCode,@Price,0,N'Completed');
