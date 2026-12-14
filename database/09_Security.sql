@@ -12,13 +12,13 @@ IF DATABASE_PRINCIPAL_ID(N'gv_auditor') IS NULL CREATE ROLE gv_auditor;
 GO
 
 GRANT SELECT ON SCHEMA::catalog TO gv_catalog_reader;
-GRANT SELECT ON SCHEMA::library TO gv_catalog_reader;
 
 GRANT SELECT ON SCHEMA::catalog TO gv_library_operator;
-GRANT SELECT ON SCHEMA::core TO gv_library_operator;
 GRANT EXECUTE ON SCHEMA::library TO gv_library_operator;
 GRANT EXECUTE ON SCHEMA::commerce TO gv_library_operator;
-GRANT SELECT ON SCHEMA::library TO gv_library_operator;
+
+-- Application access is routed through stored procedures; do not grant direct
+-- SELECT access to core.Users (which contains PasswordHash) or all user libraries.
 
 GRANT SELECT ON SCHEMA::audit TO gv_auditor;
 GO
