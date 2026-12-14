@@ -1,5 +1,5 @@
 /*
- ایندکس‌های موردنیاز برای جست‌وجوهای کاتالوگ، کتابخانه کاربران و گزارش‌گیری.
+ Indexes for catalog searches, user-library lookups, and reporting.
 */
 USE GameVaultDB;
 GO
