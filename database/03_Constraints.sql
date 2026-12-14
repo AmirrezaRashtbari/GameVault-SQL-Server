@@ -1,5 +1,5 @@
 /*
- Additional business-rule constraints.
+ تعریف محدودیت‌های تکمیلی برای قوانین کسب‌وکار.
 */
 USE GameVaultDB;
 GO
