@@ -1,5 +1,5 @@
 /*
- کوئری‌های بررسی صحت ساختار و نمایش قابلیت‌های سامانه.
+ Queries for checking the schema and demonstrating system features.
 */
 USE GameVaultDB;
 GO
