@@ -1,37 +1,47 @@
-# گیم‌ولت — سامانه مدیریت کتابخانه دیجیتال بازی‌ها
+# GameVault — Digital Game Library Management System
 
-پروژه پیشرفته دانشگاهی پایگاه داده با استفاده از Microsoft SQL Server 2019+ و زبان T-SQL.
+A relational database project built with Microsoft SQL Server 2019+ and T-SQL.
 
-## بسته پروژه
-تمام کدهای پروژه در مخزن GitHub قرار دارند. پوشه `database/` شامل اسکریپت‌های SQL و پوشه `docs/` شامل مستندات فارسی پروژه است.
+**Project Author:** Amirreza Rashtbari  
+**Project Type:** University Database Laboratory Project
 
-## فناوری‌های استفاده‌شده
-- Microsoft SQL Server 2019 یا نسخه‌های جدیدتر
-- زبان T-SQL
-- محیط SQL Server Management Studio (SSMS)
+## Project Overview
+GameVault models a digital game storefront and personal game library. It supports game catalog management, user accounts and roles, digital ownership, wishlists, reviews, purchase records, and activity auditing.
 
-## امکانات پروژه
-- طراحی پایگاه داده رابطه‌ای نرمال‌شده و تعریف محدودیت‌های یکپارچگی
-- مدیریت کاربران و نقش‌ها
-- مدیریت بازی‌ها، ژانرها، پلتفرم‌ها، ناشران و توسعه‌دهندگان
-- مدیریت کتابخانه دیجیتال کاربران و فهرست علاقه‌مندی‌ها
-- ثبت امتیاز و دیدگاه کاربران
-- ثبت تراکنش‌های خرید بازی
-- استفاده از View، Function، Stored Procedure و Trigger
-- تعریف ایندکس‌ها، نقش‌های امنیتی و گزارش رویدادها
-- داده‌های نمونه و کوئری‌های آزمایشی
+## Technology Stack
+- Microsoft SQL Server 2019 or later
+- Transact-SQL (T-SQL)
+- SQL Server Management Studio (SSMS)
 
-## راه‌اندازی و اجرای پروژه
-۱. ابتدا SQL Server و محیط SSMS را اجرا کنید.
-۲. فایل‌های پوشه `database/` را به ترتیب شماره از `01_CreateDatabase.sql` تا `11_TestQueries.sql` باز و اجرا کنید.
-۳. اسکریپت اول پایگاه داده را ایجاد می‌کند و اسکریپت‌های بعدی ساختارها، محدودیت‌ها، امکانات و داده‌های نمونه را اضافه می‌کنند.
-۴. برای آشنایی با ساختار و روابط جداول، مستندات پوشه `docs/` را مطالعه کنید.
+## Main Features
+- Normalized relational schema and integrity constraints
+- User and role management
+- Games, genres, platforms, publishers, and developers
+- Personal digital libraries and wishlists
+- User ratings and reviews
+- Purchase transactions and transaction items
+- Views, scalar functions, stored procedures, and triggers
+- Indexes, database roles, and activity logs
+- Sample data and verification queries
 
-## نکات امنیتی و مهم
-- مقدار هش رمز عبور کاربر نمونه صرفاً یک مقدار آزمایشی است و برای ورود واقعی معتبر نیست.
-- هش واقعی گذرواژه باید در لایه برنامه و با الگوریتم‌هایی مانند Argon2id، bcrypt یا PBKDF2 تولید شود.
-- این پروژه اطلاعات کارت بانکی را ذخیره نمی‌کند.
-- رویه خرید صرفاً تراکنش خرید و مالکیت بازی را در پایگاه داده ثبت می‌کند و درگاه پرداخت واقعی نیست.
+## Repository Structure
+- `database/` — ordered SQL scripts
+- `docs/` — project overview, database design, data dictionary, and ERD
 
-## وضعیت اعتبارسنجی
-اسکریپت‌ها و مستندات در مخزن قرار گرفته‌اند؛ اما اجرای نهایی آن‌ها روی یک نمونه فعال SQL Server در این مرحله انجام نشده است.
+## Setup and Execution
+1. Install and start SQL Server.
+2. Open SQL Server Management Studio and connect to your SQL Server instance.
+3. Run the scripts in `database/` in numerical order, from `01_CreateDatabase.sql` through `11_TestQueries.sql`.
+4. Review the files in `docs/` to understand the schema and relationships.
+
+## Design Notes
+The database is organized into five schemas: `core`, `catalog`, `library`, `commerce`, and `audit`. Junction tables represent many-to-many relationships, while constraints and transaction handling protect data consistency. The design intentionally focuses on database-side behavior rather than implementing a web application or a real payment gateway.
+
+## Security and Scope
+- The sample account's password hash is a placeholder and cannot be used for authentication.
+- A production password hash must be generated in the application layer using a password-hashing algorithm such as Argon2id, bcrypt, or PBKDF2.
+- No bank-card information is stored.
+- The purchase procedure records a database transaction and grants digital ownership; it does not process a real payment.
+
+## Validation Status
+The scripts and documentation are included in the repository. They have not yet been verified by running the complete sequence against a live SQL Server instance.
