@@ -1,5 +1,5 @@
 /*
- Transaction-safe application procedures.
+ رویه‌های ذخیره‌شده سامانه با رعایت مدیریت تراکنش و کنترل خطا.
 */
 USE GameVaultDB;
 GO
