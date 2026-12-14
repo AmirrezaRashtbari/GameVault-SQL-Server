@@ -1,27 +1,29 @@
-# نمودار موجودیت‌ها و روابط (ERD)
+# Entity Relationship Diagram (ERD)
 
-نمودار زیر ارتباط مفهومی موجودیت‌های اصلی سامانه را نشان می‌دهد. نام موجودیت‌ها و روابط در نمودار با نام‌های فنی متناظر در پایگاه داده هماهنگ نگه داشته شده‌اند.
+The diagram below shows the main conceptual relationships in GameVault. Entity and relationship names are aligned with the corresponding database objects.
 
 ```mermaid
 erDiagram
-    Users ||--o{ UserRoles : "اختصاص نقش"
-    Roles ||--o{ UserRoles : "شامل نقش"
-    Publishers ||--o{ Games : "انتشار"
-    Developers ||--o{ Games : "توسعه"
-    Games ||--o{ GameGenres : "دسته‌بندی"
-    Genres ||--o{ GameGenres : "شامل ژانر"
-    Games ||--o{ GamePlatforms : "پشتیبانی"
-    Platforms ||--o{ GamePlatforms : "اجرا روی"
-    Users ||--o{ UserGames : "مالکیت"
-    Games ||--o{ UserGames : "مجوز دیجیتال"
-    Users ||--o{ Wishlists : "ایجاد فهرست"
-    Games ||--o{ Wishlists : "افزودن به علاقه‌مندی"
-    Users ||--o{ Reviews : "ثبت دیدگاه"
-    Games ||--o{ Reviews : "دریافت دیدگاه"
-    Users ||--o{ Transactions : "ثبت خرید"
-    Transactions ||--|{ TransactionItems : "شامل اقلام"
-    Games ||--o{ TransactionItems : "بازی خریداری‌شده"
-    Users ||--o{ ActivityLogs : "ایجاد رویداد"
+    Users ||--o{ UserRoles : "assigned role"
+    Roles ||--o{ UserRoles : "includes role"
+    Publishers ||--o{ Games : "publishes"
+    Developers ||--o{ Games : "develops"
+    Games ||--o{ GameGenres : "categorized by"
+    Genres ||--o{ GameGenres : "includes genre"
+    Games ||--o{ GamePlatforms : "supports"
+    Platforms ||--o{ GamePlatforms : "runs on"
+    Users ||--o{ UserGames : "owns"
+    Games ||--o{ UserGames : "digital entitlement"
+    Users ||--o{ Wishlists : "creates list"
+    Games ||--o{ Wishlists : "added to wishlist"
+    Users ||--o{ Reviews : "writes review"
+    Games ||--o{ Reviews : "receives review"
+    Users ||--o{ Transactions : "places purchase"
+    Transactions ||--|{ TransactionItems : "contains items"
+    Games ||--o{ TransactionItems : "purchased game"
+    Users ||--o{ ActivityLogs : "generates event"
 ```
 
-ساختار SQL مرجع نهایی پیاده‌سازی است. این نمودار برای خوانایی، برخی جزئیات مربوط به ستون‌ها را نمایش نمی‌دهد.
+The SQL schema is the authoritative implementation. For readability, this diagram omits some column-level details.
+
+**Project Author:** Amirreza Rashtbari
